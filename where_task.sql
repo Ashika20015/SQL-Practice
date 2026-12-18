@@ -56,4 +56,33 @@ select * from customers
 where customername like "%gift%" and country in ("Usa","uk") and creditlimit > 40000;
 
 
-#
+#11. Find customers whose country is &#39;USA&#39; and creditLimit is
+#either greater than 100000 or less than 30000.
+select * from customers 
+where country = "usa" and creditlimit not between 30000 and 100000;
+
+
+#12. Retrieve customers whose customerName starts with &#39;A&#39;
+#and ends with &#39;Co&#39; and creditLimit is greater than 50000.
+select * from customers
+where customername like "a%" and customername like "%co" and creditlimit >50000;
+
+
+#13. Find customers whose city has &#39;a&#39; as the second character
+#and creditLimit is greater than 40000.
+select * from customers
+where city like  "_a%" and (creditlimit >40000);
+
+
+#14. Retrieve customers whose creditLimit is between 20000
+#and 100000 and country is not &#39;USA&#39; and state is not NULL.
+select * from customers
+where creditlimit between 20000 and 100000 and country != "usa" and state is not null;
+
+
+#15. Find customers whose customerName contains &#39;Store&#39; or
+#creditLimit is between 70000 and 90000.
+select * from customers
+where customername like "%store" or (creditlimit between 70000 and 90000);
+
+
