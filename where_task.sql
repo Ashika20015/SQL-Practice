@@ -85,4 +85,10 @@ where creditlimit between 20000 and 100000 and country != "usa" and state is not
 select * from customers
 where customername like "%store" or (creditlimit between 70000 and 90000);
 
+#16. Retrieve customers whose country is &#39;USA&#39; and state is
+#either CA; or &#39;NY&#39; and creditLimit is greater than 100000 or less than 30000.
+select * from customers 
+where country = "USA" and state = "CA" or state ="NY" and (creditlimit not between 30000 and 100000);
 
+
+#
