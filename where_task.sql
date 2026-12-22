@@ -91,4 +91,7 @@ select * from customers
 where country = "USA" and state = "CA" or state ="NY" and (creditlimit not between 30000 and 100000);
 
 
-#
+#17. Find customers whose customerName contains &#39;Gift&#39; and
+#country is in (&#39;USA&#39;, &#39;France&#39;, &#39;Germany&#39;) and creditLimit is not between 50000 and 120000.
+select * from customers
+where customername like "%gift%" and country in ("USA","FRanCE","germany") and creditlimit not between 50000 and 120000;
