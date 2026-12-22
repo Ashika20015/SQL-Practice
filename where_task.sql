@@ -101,3 +101,8 @@ where customername like "%gift%" and country in ("USA","FRanCE","germany") and c
 
 select * from customers
 where state is null and country not in ("france","germany") and creditlimit > 60000;
+
+#19. Find customers whose country is &#39;USA&#39; and state is &#39;CA&#39; or
+#country is &#39;France&#39; and creditLimit is greater than 100000.
+select * from customers
+where country = "usa" and state = "ca" or country = "france" and creditlimit >100000;
