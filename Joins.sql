@@ -108,3 +108,47 @@ select * from table1 natural join table2;
 select count(*) from table1 natural join table2;
 
 alter table table2 rename column eid to id;
+
+use dummy;
+#CJ
+select count(*) from customers  cross join orders;
+#39772
+
+#IJ
+select count(*) from customers cs inner join orders o on cs.customernumber =o.customernumber;
+#326
+
+#LJ
+select count(*) from customers cs left join orders o on cs.customernumber =o.customernumber;
+#350
+
+#RJ
+select count(*) from customers cs right join orders o on cs.customernumber =o.customernumber;
+#326
+
+
+#FJ
+select count(*) from customers cs left join orders o on 
+cs.customernumber =o.customernumber
+union all 
+select count(*) from customers cs right join orders o on
+cs.customernumber = o.customernumber where cs.customernumber is null;
+#350
+
+
+#RE
+select count(*) from customers cs right join orders o on
+cs.customernumber = o.customernumber where cs.customernumber is null;
+#0
+
+
+#LE
+select count(*) from customers cs left join orders o on 
+cs.customernumber =o.customernumber where o.customernumber is null;
+#24
+
+#NJ
+select count(*) from customers natural join orders;
+#326
+
+
