@@ -51,19 +51,60 @@ select * from table1 t1 left join table2 t2 on t1.id = t2.id;
 select * from table1 t1 left join table2 t2 on t1.id = t2.id
 where t2.id is null;
 
- #count
- select count(*) from table1 t1 left join table2 t2 on t1.id = t2.id
- where t2.id is null;
+#count
+select count(*) from table1 t1 left join table2 t2 on t1.id = t2.id
+where t2.id is null;
  
- #right join -- inner join +remaining value of right table
- select * from table1 t1 right join table2 t2 on t1.id = t2.id;
+#right join -- inner join +remaining value of right table
+select * from table1 t1 right join table2 t2 on t1.id = t2.id;
  
- 
- #right exclusive join:
-  select * from table1 t1 right join table2 t2 on t1.id = t2.id
-  where t1.id is null;
+#right exclusive join:
+select * from table1 t1 right join table2 t2 on t1.id = t2.id
+where t1.id is null;
   
-  
-  #count
+#count
 select count(*) from table1 t1 right join table2 t2 on t1.id = t2.id
 where t1.id is null;
+
+
+#full join --
+#inner join + remaining value of left table + remaining value right table
+# left join union all right exclusive join
+
+select * from table1 t1 left join table2 t2 on
+t1.id = t2.id 
+union all 
+select * from table1 t1 right join table2 t2 on
+t1.id = t2.id where t1.id is null;
+
+select count(*) from table1 t1 left join table2 t2 on
+t1.id = t2.id 
+union all 
+select count(*) from table1 t1 right join table2 t2 on
+t1.id = t2.id where t1.id is null;
+
+
+#full join
+# right join + left exclusive join
+select * from table1 t1 left join table2 t2 on
+t1.id = t2.id where t2.id is null
+union all 
+select * from table1 t1 right join table2 t2 on
+t1.id = t2.id ;
+
+select count(*) from table1 t1 left join table2 t2 on
+t1.id = t2.id where t2.id is null
+union all 
+select count(*) from table1 t1 right join table2 t2 on
+t1.id = t2.id ;
+
+
+#natural join
+select * from table1 natural join table2;
+select count(*) from table1 natural join table2;
+
+alter table table2 rename column id to eid;
+select * from table1 natural join table2;
+select count(*) from table1 natural join table2;
+
+alter table table2 rename column eid to id;
