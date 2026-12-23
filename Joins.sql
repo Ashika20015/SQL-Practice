@@ -42,4 +42,28 @@ select count(*) from table1 t1 inner join table2 t2 on t1.id = t2.id;
 #inner join with no common column condition inner join behaves  like cross join
 select count(*) from table1 t1 inner join table2 t2;
 
-#left join  
+#left join --
+#inner join + remaining value of left table
+select * from table1 t1 left join table2 t2 on t1.id = t2.id;
+
+
+#left exclusive join
+select * from table1 t1 left join table2 t2 on t1.id = t2.id
+where t2.id is null;
+
+ #count
+ select count(*) from table1 t1 left join table2 t2 on t1.id = t2.id
+ where t2.id is null;
+ 
+ #right join -- inner join +remaining value of right table
+ select * from table1 t1 right join table2 t2 on t1.id = t2.id;
+ 
+ 
+ #right exclusive join:
+  select * from table1 t1 right join table2 t2 on t1.id = t2.id
+  where t1.id is null;
+  
+  
+  #count
+select count(*) from table1 t1 right join table2 t2 on t1.id = t2.id
+where t1.id is null;
