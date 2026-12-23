@@ -30,3 +30,16 @@ select count(*) from table1 t1 inner join table2 t2 on t1.id= t2.id;
 
 
 #inner join 
+#syntax:
+#select columnlist from tablename join/inner join table2name on commoncolumn condition;
+
+select * from table1 t1 inner join table2 t2 on t1.id = t2.id;
+
+#count
+select count(*) from table1 t1 inner join table2 t2 on t1.id = t2.id;
+
+#note:
+#inner join with no common column condition inner join behaves  like cross join
+select count(*) from table1 t1 inner join table2 t2;
+
+#left join  
