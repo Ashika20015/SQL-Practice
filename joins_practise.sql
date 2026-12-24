@@ -6,3 +6,17 @@ inner join payments p on
 c.customernumber = p.customernumber 
 where amount > 5000
 order by paymentdate desc;
+
+#wasq to fetch customername who have placed any order?
+select distinct customername from customers c inner join orders o on
+c.customernumber = o.customernumber;
+
+
+#wasq to fetch customername,ordernumber, only fetch customer's either who placed any order
+#or not?
+select customername,ordernumber from customers c left join orders o
+on c.customernumber = o.customernumber order by ordernumber asc;
+
+#wasq to fetch customername who have not placed any order?
+select customername,ordernumber from customers c left join orders o 
+on c.customernumber = o.customernumber where o.customernumber is null;
