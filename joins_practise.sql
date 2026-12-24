@@ -20,3 +20,4 @@ on c.customernumber = o.customernumber order by ordernumber asc;
 #wasq to fetch customername who have not placed any order?
 select customername,ordernumber from customers c left join orders o 
 on c.customernumber = o.customernumber where o.customernumber is null;
+
