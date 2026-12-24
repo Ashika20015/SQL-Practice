@@ -21,3 +21,14 @@ on c.customernumber = o.customernumber order by ordernumber asc;
 select customername,ordernumber from customers c left join orders o 
 on c.customernumber = o.customernumber where o.customernumber is null;
 
+
+
+#wasq to fetch ordernumber,orderdate,ordervalue only fetch the orders
+
+select o.ordernumber,orderdate,quantityordered*priceeach as ordervalue from orders o 
+inner join orderdetails od on
+o.ordernumber= od.ordernumber where quantityOrdered*priceeach between 2000 and 3000;
+
+select productname from products p left join orderdetails o on
+p.productcode = o.productcode where o.productcode is null
+;
