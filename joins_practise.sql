@@ -36,3 +36,6 @@ use dummy;
 
 select concat(firstname," ",lastname) as employeename , customername from employees e
 left join customers c on e.employeenumber = c.salesrepemployeenumber ;
+
+select concat(firstname," ",lastname) as employeename , customername from employees e
+left join customers c on e.employeenumber = c.salesrepemployeenumber where c.salesrepemployeenumber is null ;
