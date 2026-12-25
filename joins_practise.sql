@@ -30,5 +30,9 @@ inner join orderdetails od on
 o.ordernumber= od.ordernumber where quantityOrdered*priceeach between 2000 and 3000;
 
 select productname from products p left join orderdetails o on
-p.productcode = o.productcode where o.productcode is null
-;
+p.productcode = o.productcode where o.productcode is null;
+
+use dummy;
+
+select concat(firstname," ",lastname) as employeename , customername from employees e
+left join customers c on e.employeenumber = c.salesrepemployeenumber ;
