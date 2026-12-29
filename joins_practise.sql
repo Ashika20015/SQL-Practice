@@ -42,6 +42,7 @@ left join customers c on e.employeenumber = c.salesrepemployeenumber where c.sal
 
 #WASQ to fetch employee fullname,customername(only fetch the employees ,customers who lives in the same city)
 
-select customername,concat(firstname," ",lastname) as fullname from customers c inner join employees e on c.salesrepemployeenumber =
-e.employeenumber inner join offices o on e.officecode = o.officecode where c.city =o.city;
+select customername,concat(firstname," ",lastname) as fullname from customers c inner join employees e 
+on c.salesrepemployeenumber =e.employeenumber inner join offices o 
+on e.officecode = o.officecode where c.city =o.city;
 
