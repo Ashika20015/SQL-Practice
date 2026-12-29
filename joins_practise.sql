@@ -87,7 +87,8 @@ on c.salesrepemployeenumber = e.employeenumber left join orders o on c.customern
 where o.customernumber is null;
 
 #2
-
+#2996
+#0
 ## 7wasq to fetch employeename and ordervalue ? (only fetch the employee who
 #managed any customer)
 select concat(firstname," ",lastname) as employeename,quantityordered*priceeach as ordervalue from 
