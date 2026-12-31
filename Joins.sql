@@ -152,3 +152,7 @@ select count(*) from customers natural join orders;
 #326
 
 
+
+
+#___________________________SELF JOIN___________________________
+select * from
