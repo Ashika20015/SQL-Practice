@@ -21,3 +21,32 @@
 
 ##Exception in mysql
 #column aliasing work in group by clause
+
+
+##Basic Group by
+select status from orders;
+select distinct status from orders;
+select status from orders group by status;
+
+
+#Group By with aggregate funtions
+##wasq to fetch status and their statuscount from orders table?
+
+select status,count(status) as statuscount from orders 
+group by status;
+
+
+#WASQ to fetch country and their coustomercount from customers
+select country,count(customernumber) as customercount from customers
+group by country;
+
+#wasq to fetch productcount of each productline?
+select productline,count(productcode) as productcount from products 
+group by productline;
+
+
+#wasq to fetch totalordervalue of each productline?
+
+#wasq to fetch customer and their ordercount?
+
+#wasq to fetch employeename and their customercount?
