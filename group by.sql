@@ -92,10 +92,11 @@ group by productline,orderyear;
 
 
 #wasq to fetch totalquantityorderd ,totalordervalue of each customer of each orderyear?
-select customernumber, year(orderdate) as orderyear,sum(quantityordered) as tqo,
+select customername, year(orderdate) as orderyear,sum(quantityordered) as tqo,
 sum(quantityordered*priceeach) as tov from customers inner join orders
 using(customernumber) inner join orderdetails using(ordernumber) 
-group by customernumber,orderyear;
+group by customername
+,orderyear;
 
 
 
