@@ -103,3 +103,11 @@ group by customernumber,orderyear;
 select customername,year(paymentdate) as paymentyear, avg(amount) as avg_amount 
 from customers inner join payments using(customernumber) 
 group by customername,paymentyear;
+
+
+#wasq to fetch customercount,totalordervalue,of each employeename?(only fetch the employee 
+#who have managed any customer)
+select concat(firstname," ",lastname) as employeename ,count(distinct customernumber) 
+as customercount, sum(quantityordered*priceeach) as tov from employees inner join
+customers on employeenumber =salesrepemployeenumber inner join orders using(customernumber)
+inner join orderdetails using(ordernumber) group by employeename;
