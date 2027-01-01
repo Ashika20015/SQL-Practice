@@ -50,3 +50,36 @@ group by productline;
 #wasq to fetch customer and their ordercount?
 
 #wasq to fetch employeename and their customercount?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#multiple aggregated column with single non aggregated column
+
+#wasq to fetch totalquantityordered and totalordervalue from each productline?
+use dummy;
+
+select productline,sum(quantityordered) as tqo,sum(quantityordered*priceeach) as tov
+from products inner join orderdetails using(productcode)
+group by productline;
+
+
+#wasq to fetch ordercount and totalordervalue of each customer?
+select customername,count(distinct ordernumber) as ordercount,
+sum(quantityordered*priceeach) as tov from customers inner join
+orders using(customernumber) inner join orderdetails using(ordernumber)
+group by customername;
